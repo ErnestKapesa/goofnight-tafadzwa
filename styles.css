@@ -1,0 +1,589 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Crimson Text', serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Animated Background */
+body::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: backgroundMove 20s linear infinite;
+    z-index: 0;
+}
+
+@keyframes backgroundMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+.screen {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+}
+
+.screen.active {
+    display: flex;
+    animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Password Screen */
+.password-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 400px;
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.lock-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.password-container h2 {
+    font-family: 'Playfair Display', serif;
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+.hint {
+    color: #666;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.password-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.password-btn {
+    padding: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    border: 3px solid #667eea;
+    background: white;
+    color: #667eea;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Playfair Display', serif;
+}
+
+.password-btn:hover {
+    background: #667eea;
+    color: white;
+    transform: scale(1.05);
+}
+
+.password-btn:active {
+    transform: scale(0.95);
+}
+
+.message {
+    font-size: 16px;
+    font-weight: bold;
+    min-height: 24px;
+    animation: messageSlide 0.3s ease-out;
+}
+
+.message.error {
+    color: #e74c3c;
+}
+
+.message.success {
+    color: #27ae60;
+}
+
+@keyframes messageSlide {
+    from {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Welcome Screen */
+.welcome-container {
+    text-align: center;
+    color: white;
+}
+
+.welcome-container h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    animation: fadeInScale 1s ease-out;
+}
+
+@keyframes fadeInScale {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.heart-animation {
+    font-size: 80px;
+    margin: 30px 0;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.15); }
+}
+
+.elegant-btn {
+    padding: 15px 40px;
+    font-size: 20px;
+    font-family: 'Playfair Display', serif;
+    background: white;
+    color: #667eea;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.elegant-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Book Container */
+#book-container {
+    perspective: 2000px;
+}
+
+.book {
+    position: relative;
+    width: 90%;
+    max-width: 700px;
+    height: 500px;
+    background: #f4e8d8;
+    border-radius: 10px;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        inset 0 0 20px rgba(0, 0, 0, 0.1);
+    transform-style: preserve-3d;
+}
+
+.book-spine {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 100%;
+    background: linear-gradient(to right, #8b7355, #a0826d);
+    border-radius: 10px 0 0 10px;
+    box-shadow: inset -5px 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, #faf8f3 0%, #f4e8d8 100%);
+    border-radius: 0 10px 10px 0;
+    padding: 60px;
+    display: none;
+    opacity: 0;
+    transform-origin: left center;
+    box-shadow: 
+        2px 0 10px rgba(0, 0, 0, 0.1),
+        inset 0 0 30px rgba(139, 115, 85, 0.1);
+}
+
+.page.active {
+    display: block;
+    animation: pageFlipIn 0.8s ease-out forwards;
+}
+
+.page.flip-out {
+    animation: pageFlipOut 0.8s ease-out forwards;
+}
+
+@keyframes pageFlipIn {
+    from {
+        transform: rotateY(-90deg);
+        opacity: 0;
+    }
+    to {
+        transform: rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes pageFlipOut {
+    from {
+        transform: rotateY(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: rotateY(90deg);
+        opacity: 0;
+    }
+}
+
+.page-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #8b4513;
+    margin-bottom: 40px;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.poem-text {
+    font-size: 22px;
+    line-height: 1.8;
+    color: #4a4a4a;
+    text-align: center;
+    margin-bottom: 40px;
+    animation: textFadeIn 1s ease-out 0.3s both;
+}
+
+@keyframes textFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.poem-text.final-words {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.signature {
+    font-size: 24px;
+    font-style: italic;
+    color: #667eea;
+    text-align: right;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.next-btn, .goodnight-btn {
+    align-self: center;
+    padding: 12px 30px;
+    font-size: 18px;
+    font-family: 'Crimson Text', serif;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    margin-top: auto;
+}
+
+.next-btn:hover, .goodnight-btn:hover {
+    background: #764ba2;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.goodnight-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-size: 20px;
+    padding: 15px 40px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+    }
+}
+
+.page-number {
+    position: absolute;
+    bottom: 20px;
+    right: 30px;
+    font-size: 14px;
+    color: #999;
+    font-style: italic;
+}
+
+/* Scripture Screen */
+.scripture-container {
+    text-align: center;
+    color: white;
+    max-width: 800px;
+    padding: 40px;
+}
+
+.sweet-dreams {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    margin-bottom: 40px;
+    animation: sweetDreamsAnim 1.5s ease-out;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes sweetDreamsAnim {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.8);
+    }
+    60% {
+        transform: translateY(10px) scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.scripture-box {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+    animation: slideUp 1s ease-out 0.5s both;
+}
+
+.scripture-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: #667eea;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.scripture-text {
+    font-size: 20px;
+    line-height: 2;
+    color: #4a4a4a;
+    text-align: left;
+}
+
+.verse {
+    display: block;
+    margin-bottom: 10px;
+    opacity: 0;
+    animation: verseAppear 0.8s ease-out forwards;
+}
+
+.verse:nth-child(1) { animation-delay: 1s; }
+.verse:nth-child(2) { animation-delay: 1.3s; }
+.verse:nth-child(3) { animation-delay: 1.6s; }
+.verse:nth-child(4) { animation-delay: 1.9s; }
+.verse:nth-child(5) { animation-delay: 2.2s; }
+.verse:nth-child(6) { animation-delay: 2.5s; }
+
+@keyframes verseAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.floating-hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    font-size: 30px;
+    opacity: 0;
+    animation: floatHeart 6s ease-in infinite;
+}
+
+.heart:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.heart:nth-child(2) {
+    left: 30%;
+    animation-delay: 1.5s;
+}
+
+.heart:nth-child(3) {
+    left: 50%;
+    animation-delay: 3s;
+}
+
+.heart:nth-child(4) {
+    left: 70%;
+    animation-delay: 4.5s;
+}
+
+.heart:nth-child(5) {
+    left: 90%;
+    animation-delay: 6s;
+}
+
+@keyframes floatHeart {
+    0% {
+        bottom: -10%;
+        opacity: 0;
+        transform: translateX(0) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(100px) rotate(180deg);
+    }
+    100% {
+        bottom: 110%;
+        opacity: 0;
+        transform: translateX(-100px) rotate(360deg);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .book {
+        width: 95%;
+        height: 600px;
+    }
+    
+    .page {
+        padding: 40px 30px;
+    }
+    
+    .page-title {
+        font-size: 28px;
+    }
+    
+    .poem-text {
+        font-size: 18px;
+    }
+    
+    .welcome-container h1 {
+        font-size: 36px;
+    }
+    
+    .sweet-dreams {
+        font-size: 42px;
+    }
+    
+    .scripture-box {
+        padding: 30px 20px;
+    }
+    
+    .scripture-text {
+        font-size: 18px;
+    }
+    
+    .password-container {
+        padding: 30px;
+        margin: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .book {
+        height: 550px;
+    }
+    
+    .page {
+        padding: 30px 20px;
+    }
+    
+    .poem-text {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    
+    .page-title {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+    
+    .next-btn, .goodnight-btn {
+        font-size: 16px;
+        padding: 10px 25px;
+    }
+}

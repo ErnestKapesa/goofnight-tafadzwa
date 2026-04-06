@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message for Tafadzwa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Password Screen -->
+    <div id="password-screen" class="screen active">
+        <div class="password-container">
+            <div class="lock-icon">🔒</div>
+            <h2>Enter the Secret Number</h2>
+            <p class="hint">Only Tafadzwa and Ernest know...</p>
+            <div class="password-options">
+                <button class="password-btn" data-answer="6">6</button>
+                <button class="password-btn" data-answer="3">3</button>
+                <button class="password-btn" data-answer="5">5</button>
+                <button class="password-btn" data-answer="8">8</button>
+            </div>
+            <p id="password-message" class="message"></p>
+        </div>
+    </div>
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen">
+        <div class="welcome-container">
+            <h1 class="fade-in">Ernie has a Poem for you</h1>
+            <div class="heart-animation">💝</div>
+            <button id="start-btn" class="elegant-btn">Open the Book</button>
+        </div>
+    </div>
+
+    <!-- Book Container -->
+    <div id="book-container" class="screen">
+        <div class="book">
+            <div class="book-spine"></div>
+            
+            <!-- Page 1 -->
+            <div class="page active" data-page="1">
+                <div class="page-content">
+                    <h2 class="page-title">To My Tafadzwa</h2>
+                    <p class="poem-text">
+                        I won't pretend we've been easy<br>
+                        we've been fire and silence,<br>
+                        close one moment,<br>
+                        then strangers in the same room the next.
+                    </p>
+                    <button class="next-btn">Next →</button>
+                </div>
+                <div class="page-number">1</div>
+            </div>
+
+            <!-- Page 2 -->
+            <div class="page" data-page="2">
+                <div class="page-content">
+                    <p class="poem-text">
+                        And I know…<br><br>
+                        I haven't always chosen the right words,<br>
+                        sometimes I let frustration speak for me<br>
+                        that's on me.
+                    </p>
+                    <button class="next-btn">Next →</button>
+                </div>
+                <div class="page-number">2</div>
+            </div>
+
+            <!-- Page 3 -->
+            <div class="page" data-page="3">
+                <div class="page-content">
+                    <p class="poem-text">
+                        But you<br>
+                        you disappear in ways I don't always understand,<br>
+                        like you're carrying storms<br>
+                        you won't let me stand in.
+                    </p>
+                    <button class="next-btn">Next →</button>
+                </div>
+                <div class="page-number">3</div>
+            </div>
+
+            <!-- Page 4 -->
+            <div class="page" data-page="4">
+                <div class="page-content">
+                    <p class="poem-text">
+                        And I'm left guessing<br>
+                        how to love you without losing you<br>
+                        or losing myself.
+                    </p>
+                    <button class="next-btn">Next →</button>
+                </div>
+                <div class="page-number">4</div>
+            </div>
+
+            <!-- Page 5 -->
+            <div class="page" data-page="5">
+                <div class="page-content">
+                    <p class="poem-text">
+                        Still…<br><br>
+                        I'm here.<br><br>
+                        Not to fight you,<br>
+                        not to win against you,<br>
+                        but to figure you out
+                    </p>
+                    <button class="next-btn">Next →</button>
+                </div>
+                <div class="page-number">5</div>
+            </div>
+
+            <!-- Page 6 -->
+            <div class="page" data-page="6">
+                <div class="page-content">
+                    <p class="poem-text">
+                        the soft parts,<br>
+                        the guarded parts,<br>
+                        even the ones you don't say out loud.
+                    </p>
+                    <button class="next-btn">Next →</button>
+                </div>
+                <div class="page-number">6</div>
+            </div>
+
+            <!-- Page 7 -->
+            <div class="page" data-page="7">
+                <div class="page-content">
+                    <p class="poem-text">
+                        Because I feel it<br>
+                        beneath the distance,<br>
+                        beneath the mood swings and quiet spaces…<br><br>
+                        there's something real between us.
+                    </p>
+                    <button class="next-btn">Next →</button>
+                </div>
+                <div class="page-number">7</div>
+            </div>
+
+            <!-- Page 8 -->
+            <div class="page" data-page="8">
+                <div class="page-content">
+                    <p class="poem-text">
+                        And I don't want a love<br>
+                        where we keep missing each other<br>
+                        on the same path.<br><br>
+                        So meet me halfway.
+                    </p>
+                    <button class="next-btn">Next →</button>
+                </div>
+                <div class="page-number">8</div>
+            </div>
+
+            <!-- Page 9 -->
+            <div class="page" data-page="9">
+                <div class="page-content">
+                    <p class="poem-text">
+                        Talk to me,<br>
+                        even when it's messy,<br>
+                        even when it's hard.<br><br>
+                        I'll be better—calmer, more patient, more present.
+                    </p>
+                    <button class="next-btn">Next →</button>
+                </div>
+                <div class="page-number">9</div>
+            </div>
+
+            <!-- Page 10 -->
+            <div class="page" data-page="10">
+                <div class="page-content">
+                    <p class="poem-text">
+                        Not perfect…<br>
+                        but trying, for you.<br><br>
+                        All I ask is this<br>
+                        don't shut me out when I'm trying to stay.
+                    </p>
+                    <button class="next-btn">Next →</button>
+                </div>
+                <div class="page-number">10</div>
+            </div>
+
+            <!-- Page 11 - Final -->
+            <div class="page" data-page="11">
+                <div class="page-content">
+                    <p class="poem-text final-words">
+                        Let's not be almost something.<br><br>
+                        Let's be something we both choose,<br>
+                        fully, honestly…<br>
+                        <strong>together.</strong>
+                    </p>
+                    <p class="signature">— Ernie 💕</p>
+                    <button id="goodnight-btn" class="goodnight-btn">Good Night 🌙</button>
+                </div>
+                <div class="page-number">11</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Scripture Screen -->
+    <div id="scripture-screen" class="screen">
+        <div class="scripture-container">
+            <h1 class="sweet-dreams">Sweet Dreams ✨</h1>
+            <div class="scripture-box">
+                <h3>1 Corinthians 13:4-7</h3>
+                <p class="scripture-text">
+                    <span class="verse">Love is patient, love is kind.</span>
+                    <span class="verse">It does not envy, it does not boast, it is not proud.</span>
+                    <span class="verse">It does not dishonor others, it is not self-seeking,</span>
+                    <span class="verse">it is not easily angered, it keeps no record of wrongs.</span>
+                    <span class="verse">Love does not delight in evil but rejoices with the truth.</span>
+                    <span class="verse">It always protects, always trusts, always hopes, always perseveres.</span>
+                </p>
+            </div>
+            <div class="floating-hearts">
+                <span class="heart">❤️</span>
+                <span class="heart">💕</span>
+                <span class="heart">💖</span>
+                <span class="heart">💗</span>
+                <span class="heart">💝</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
